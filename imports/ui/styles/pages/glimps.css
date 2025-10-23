@@ -1,0 +1,38 @@
+.glipmse{
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100vh;
+    background-color: #ef1717;
+}
+.glimpse-board{
+    display: flex;
+    flex-direction: row;
+    background-color: #26c62b;
+    width: 100%;
+    height:90vh;
+    gap: 2%;
+    justify-content: space-around;
+    margin: 2% 2%;
+    overflow-x:scroll;
+    scrollbar-width: none;
+}
+.glimpse-board-section{
+    display: flex;
+    flex-direction: row;
+    width:30%;
+    height: 100%;
+    background-color: #27438a;
+    justify-content: flex-start;
+}
+.sec{
+    width:90rrem;
+    height:40%;
+    transform: translateX(5%) translateY(2%);
+    background-color: #aa1515;
+}
+.down{
+    transform: translateX(60%) translateY(100%);
+    width: 80rem;
+    height: 40%;
+}

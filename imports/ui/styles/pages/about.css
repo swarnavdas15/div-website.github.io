@@ -1,0 +1,421 @@
+section {
+  display: flex;
+  margin: 0;
+  scroll-behavior: smooth;
+}
+
+.about-section {
+  position: relative;
+  padding: 1%;
+  margin-top: 5%;
+  min-height: 100vh;
+  background-color: #f8f0f6;
+  z-index: 300;
+}
+
+.about-cont {
+  display: flex;
+  flex-direction: row;
+  height: 95vh;
+  justify-content: space-around;
+  align-items: stretch;
+  gap: 2%;
+}
+
+/* Left Section */
+.about-left {
+  background-color: #721bbd;
+  width: 20%;
+  padding: 1.5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.text-cont {
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.text-cont h1 {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 4.5rem;
+}
+
+.text-cont button {
+  border-radius: 21px;
+  width: 60%;
+  padding: 10px;
+  border: none;
+  background-color: #fff;
+  color: #721bbd;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.text-cont button:hover {
+  background-color: #e3d0f3;
+}
+
+/* Vertical Template Text */
+.template {
+  font-weight: 600;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: fit-content;
+  height: fit-content;
+  z-index: 300;
+}
+
+.template span {
+  position: relative;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: #090909;
+  font-size: 4rem;
+  height: fit-content;
+}
+
+.end {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  animation: fade 2s infinite;
+  font-size: 3.5rem;
+  font-weight: 600;
+}
+
+.statistic {
+  width: 80%;
+  padding: 20px;
+}
+
+/* Right Section */
+.about-right {
+  width: 70%;
+  display: flex;
+  flex-direction: row;
+  padding: 5px;
+  gap: 5px;
+}
+
+.member-list {
+  width: 70%;
+  display: flex;
+  padding: 0.5%;
+  transition: all ease 0.5s;
+}
+
+.member-info {
+  background-color: #2173a5;
+  width: 30%;
+  display: flex;
+  align-items: flex-end;
+  padding: 0.5%;
+  transition: all ease 0.5s;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.template {
+  width: 5%;
+  padding: 2%;
+}
+
+.template span {
+  font-size: 3.5rem;
+  height: fit-content;
+  animation: fade 2s infinite;
+}
+
+.mem-card {
+  height: 60%;
+  background-color: #fff;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  transition: all ease 0.5s;
+}
+
+.mem-gallery {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+}
+
+.member-info:hover .mem-card {
+  height: 100%;
+}
+
+.member-info:hover {
+  width: 90%;
+}
+
+.member-info:hover ~ .member-list {
+  width: 10%;
+}
+
+/* Member Gallery */
+.container {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 90%;
+  height: max-content;
+  z-index: 200;
+  gap: 20%;
+}
+
+.box {
+  position: relative;
+  top: 5%;
+  width: 30%;
+  height: 35%;
+  margin: 1%;
+}
+
+.container .box:hover .imgBox {
+  animation: swapDown 0.5s ease-in-out forwards;
+}
+
+.container .box:hover .content {
+  animation: swapUp 0.5s ease-in-out forwards;
+}
+
+.imgBox {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  transition: all 1.5s ease-in-out;
+}
+
+.imgBox img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 2%;
+  justify-content: center;
+  align-items: flex-end;
+  background-color: #f4f0f0;
+  z-index: 1;
+  text-align: center;
+  transition: 0.5s ease-in-out;
+}
+
+.content h2 {
+  font-size: 100%;
+  color: #111;
+  font-weight: 700;
+  line-height: 100%;
+  letter-spacing: 1px;
+}
+
+.content span {
+  color: #555;
+  font-size: 80%;
+  font-weight: 300;
+  letter-spacing: 2px;
+}
+
+.icons svg {
+  width: 50%;
+  height: 50%;
+  padding: 5%;
+  cursor: pointer;
+}
+
+.icons {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 30%;
+  height: 100%;
+  gap: 2%;
+  padding: 5%;
+}
+
+/* 🎯 Responsive Magic */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .about-cont {
+    flex-direction: column;
+    height: auto;
+    align-items: center;
+  }
+
+  .about-left {
+    width: 90%;
+    text-align: center;
+    align-items: center;
+  }
+
+  .text-cont h1 {
+    font-size: 3rem;
+  }
+
+  .text-cont button {
+    width: 50%;
+  }
+
+  .about-right {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .member-info {
+    width: 90%;
+  }
+
+  .template span {
+    font-size: 2.5rem;
+  }
+
+  .container {
+    gap: 5%;
+  }
+
+  .box {
+    width: 45%;
+  }
+}
+
+/* Phones */
+@media (max-width: 768px) {
+  .text-cont h1 {
+    font-size: 2.5rem;
+  }
+
+  .text-cont button {
+    width: 70%;
+  }
+
+  .about-left {
+    width: 100%;
+    padding: 2%;
+  }
+
+  .about-right {
+    flex-direction: column;
+    padding: 2%;
+  }
+
+  .member-info {
+    width: 100%;
+  }
+
+  .mem-card {
+    flex-direction: column;
+  }
+
+  .container {
+    flex-direction: column;
+    gap: 3rem;
+    width: 100%;
+  }
+
+  .box {
+    width: 80%;
+    height: auto;
+  }
+
+  .template span {
+    font-size: 2rem;
+  }
+}
+
+/* Tiny screens */
+@media (max-width: 480px) {
+  .text-cont h1 {
+    font-size: 2rem;
+  }
+
+  .template span {
+    font-size: 1.8rem;
+  }
+
+  .text-cont button {
+    width: 80%;
+    font-size: 0.9rem;
+  }
+
+  .mem-card {
+    height: auto;
+  }
+
+  .container {
+    gap: 2rem;
+  }
+
+  .icons {
+    flex-direction: row;
+    width: 100%;
+    justify-content: space-around;
+  }
+}
+
+/* Subtle animations */
+@keyframes swapUp {
+  0% {
+    transform: translateX(-50%);
+    z-index: 1;
+  }
+  50% {
+    transform: translateX(-80%) translateY(100%);
+    z-index: 1;
+  }
+  100% {
+    transform: translateY(0%);
+    z-index: 2;
+  }
+}
+
+@keyframes swapDown {
+  0% {
+    transform: translateY(0%) translateX(0%);
+    z-index: 2;
+  }
+  50% {
+    transform: translateY(70%) translateX(50%);
+    z-index: 1;
+  }
+  75% {
+    transform: translateY(0%) translateX(0);
+    z-index: 1;
+  }
+}
+
+@keyframes fade {
+  0% {
+    opacity: 1;
+    color: #0e0c0a;
+  }
+  50% {
+    opacity: 0.5;
+    color: #1d1a18;
+  }
+  100% {
+    opacity: 1;
+    color: #0f0e0e;
+  }
+}
