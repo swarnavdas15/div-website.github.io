@@ -1,100 +1,164 @@
 import { Meteor } from 'meteor/meteor';
+import { Accounts } from 'meteor/accounts-base';
+import { check } from 'meteor/check';
 import { MembersCollection } from './collection';
 
 Meteor.methods({
-  'members.create'(memberData) {
-    // Validate input
-    if (!memberData.email || !memberData.password || !memberData.name) {
-      throw new Meteor.Error('invalid-input', 'All fields are required');
-    }
-
-    // Check if user already exists
-    const existingUser = Meteor.users.findOne({ 'emails.address': memberData.email });
-    if (existingUser) {
-      throw new Meteor.Error('user-exists', 'User already exists');
-    }
-
-    // Create user account
-    const userId = Accounts.createUser({
-      email: memberData.email,
-      password: memberData.password,
-      profile: {
-        name: memberData.name,
-        role: 'member', // Default role
-      },
-    });
-
-    // Create member record
-    MembersCollection.insert({
-      userId,
-      name: memberData.name,
-      email: memberData.email,
-      collegeName: memberData.collegeName || '',
-      isActive: true,
+  'members.createProfile': async function (userId, userData) {
+    await MembersCollection.insertAsync({
+      userId: userId,
+      name: userData.name,
+      email: userData.email,
+      contact: userData.contact || '',
+      collegeName: userData.collegeName || '',
+      year: userData.year || '',
       createdAt: new Date(),
+      disabled: false
     });
-
-    return userId;
   },
 
-  'members.updateProfile'(profileData) {
+  'members.updateProfile': async function (profile) {
     if (!this.userId) {
-      throw new Meteor.Error('not-authorized', 'You must be logged in');
+      throw new Meteor.Error('not-authorized', 'You must be logged in to update your profile.');
     }
 
-    MembersCollection.update(
-      { userId: this.userId },
-      {
-        $set: {
-          name: profileData.name,
-          collegeName: profileData.collegeName,
-          updatedAt: new Date(),
-        },
+    try {
+      // Get user email for reference
+      const user = await Meteor.users.findOneAsync(this.userId);
+      if (!user) {
+        throw new Meteor.Error('user-not-found', 'User not found.');
       }
-    );
+      
+      const email = user.emails && user.emails[0] ? user.emails[0].address : user.username;
+
+      // Use upsertAsync to either update existing or create new profile
+      await MembersCollection.upsertAsync(
+        { email: email },
+        {
+          $set: {
+            name: profile.name,
+            contact: profile.contact,
+            collegeName: profile.collegeName,
+            updatedAt: new Date()
+          },
+          $setOnInsert: {
+            userId: this.userId,
+            email: email,
+            createdAt: new Date(),
+            disabled: false
+          }
+        }
+      );
+
+      return { success: true, email: email };
+    } catch (error) {
+      throw new Meteor.Error('update-failed', 'Failed to update profile: ' + error.message);
+    }
   },
 
-  'members.disable'(memberId) {
+  'members.ensureProfile': async function () {
     if (!this.userId) {
-      throw new Meteor.Error('not-authorized', 'You must be logged in');
+      throw new Meteor.Error('not-authorized', 'You must be logged in.');
     }
 
-    const currentUser = Meteor.users.findOne(this.userId);
-    if (!currentUser || !currentUser.profile || currentUser.profile.role !== 'admin') {
-      throw new Meteor.Error('not-authorized', 'Admin access required');
+    const user = await Meteor.users.findOneAsync(this.userId);
+    if (!user) {
+      throw new Meteor.Error('user-not-found', 'User not found.');
     }
+    
+    const email = user.emails && user.emails[0] ? user.emails[0].address : user.username;
 
-    MembersCollection.update(memberId, { $set: { isActive: false } });
-  },
-
-  'members.remove'(memberId) {
-    if (!this.userId) {
-      throw new Meteor.Error('not-authorized', 'You must be logged in');
-    }
-
-    const currentUser = Meteor.users.findOne(this.userId);
-    if (!currentUser || !currentUser.profile || currentUser.profile.role !== 'admin') {
-      throw new Meteor.Error('not-authorized', 'Admin access required');
-    }
-
-    MembersCollection.remove(memberId);
-  },
-
-  'members.makeAdmin'(memberId) {
-    if (!this.userId) {
-      throw new Meteor.Error('not-authorized', 'You must be logged in');
-    }
-
-    const currentUser = Meteor.users.findOne(this.userId);
-    if (!currentUser || !currentUser.profile || currentUser.profile.role !== 'admin') {
-      throw new Meteor.Error('not-authorized', 'Admin access required');
-    }
-
-    const member = MembersCollection.findOne(memberId);
-    if (member) {
-      Meteor.users.update(member.userId, {
-        $set: { 'profile.role': 'admin' }
+    // Check if profile exists
+    const existingProfile = await MembersCollection.findOneAsync({ email: email });
+    
+    if (!existingProfile) {
+      // Create profile with default values
+      await MembersCollection.insertAsync({
+        userId: this.userId,
+        email: email,
+        name: user.profile?.name || user.username || '',
+        contact: '',
+        collegeName: '',
+        year: '',
+        createdAt: new Date(),
+        disabled: false
       });
     }
+
+    return { success: true, email: email };
+  },
+
+  'members.listAll': async function () {
+    // Check if user is admin
+    const user = await Meteor.users.findOneAsync(this.userId);
+    if (!user || !user.profile || user.profile.role !== 'admin') {
+      throw new Meteor.Error('not-authorized', 'Only admins can view all members.');
+    }
+
+    return MembersCollection.find({}, { sort: { createdAt: -1 } }).fetch();
+  },
+
+  'members.disable': async function (memberId) {
+    if (!this.userId) {
+      throw new Meteor.Error('not-authorized', 'You must be logged in.');
+    }
+
+    const user = await Meteor.users.findOneAsync(this.userId);
+    if (!user || !user.profile || user.profile.role !== 'admin') {
+      throw new Meteor.Error('not-authorized', 'Only admins can disable members.');
+    }
+
+    await MembersCollection.updateAsync(memberId, { $set: { disabled: true } });
+  },
+
+  'members.enable': async function (memberId) {
+    if (!this.userId) {
+      throw new Meteor.Error('not-authorized', 'You must be logged in.');
+    }
+
+    const user = await Meteor.users.findOneAsync(this.userId);
+    if (!user || !user.profile || user.profile.role !== 'admin') {
+      throw new Meteor.Error('not-authorized', 'Only admins can enable members.');
+    }
+
+    await MembersCollection.updateAsync(memberId, { $set: { disabled: false } });
+  },
+
+  'members.remove': async function (memberId) {
+    if (!this.userId) {
+      throw new Meteor.Error('not-authorized', 'You must be logged in.');
+    }
+
+    const user = await Meteor.users.findOneAsync(this.userId);
+    if (!user || !user.profile || user.profile.role !== 'admin') {
+      throw new Meteor.Error('not-authorized', 'Only admins can remove members.');
+    }
+
+    await MembersCollection.removeAsync(memberId);
+  },
+
+  'members.makeAdmin': async function (memberId) {
+    // Validate input
+    check(memberId, String);
+    
+    if (!this.userId) {
+      throw new Meteor.Error('not-authorized', 'You must be logged in.');
+    }
+
+    const user = await Meteor.users.findOneAsync(this.userId);
+    if (!user || !user.profile || user.profile.role !== 'admin') {
+      throw new Meteor.Error('not-authorized', 'Only admins can promote members.');
+    }
+
+    // Check if member exists in MembersCollection and get the associated user ID
+    const member = await MembersCollection.findOneAsync({ _id: memberId });
+    if (!member) {
+      throw new Meteor.Error('member-not-found', 'Member not found.');
+    }
+
+    // Update the user's profile role to admin
+    await Meteor.users.updateAsync(member.userId, { $set: { 'profile.role': 'admin' } });
+    
+    return { success: true, message: 'Member promoted to admin successfully' };
   },
 });

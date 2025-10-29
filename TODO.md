@@ -1,6 +1,4 @@
-# TODO: Remove Contact Component from App
-
-- [x] Remove Contact import from App.jsx.
-- [x] Remove <Contact /> component from the JSX in App.jsx.
-- [x] Remove "Contact Us" link from Footer.jsx.
-- [x] Test the app to ensure Contact section is removed.
+- [x] Fix registration to properly pass and set user data in member profile
+- [x] Update users.register method to handle collegeName
+- [x] Update members.createProfile to use correct field names
+- [x] Test the edit form connection after fixes

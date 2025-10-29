@@ -1,168 +1,471 @@
 import React, { useState } from 'react';
-import '../styles/pages/events.css';
+import { useTracker } from 'meteor/react-meteor-data';
+import { Meteor } from 'meteor/meteor';
+import { Events } from '/imports/api/events/collection';
 
-const sampleEvents = [
-  {
-    id: 1,
-    title: "Tech Conference 2024",
-    date: "2024-12-15",
-    time: "10:00 AM - 5:00 PM",
-    location: "Convention Center, Downtown",
-    description: "Join us for an exciting day of technology talks, workshops, and networking opportunities. Featuring speakers from leading tech companies.",
-    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&h=250&fit=crop",
-    category: "Technology"
-  },
-  {
-    id: 2,
-    title: "Art Exhibition: Modern Masters",
-    date: "2024-11-20",
-    time: "9:00 AM - 7:00 PM",
-    location: "City Art Gallery",
-    description: "Explore contemporary art pieces from emerging artists. A celebration of creativity and innovation in the art world.",
-    image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=250&fit=crop",
-    category: "Arts"
-  },
-  {
-    id: 3,
-    title: "Music Festival",
-    date: "2024-12-01",
-    time: "6:00 PM - 12:00 AM",
-    location: "Central Park Amphitheater",
-    description: "Experience live performances from top artists across multiple genres. Food, drinks, and unforgettable memories await!",
-    image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=250&fit=crop",
-    category: "Music"
-  },
-  {
-    id: 4,
-    title: "Startup Pitch Night",
-    date: "2024-11-25",
-    time: "7:00 PM - 10:00 PM",
-    location: "Innovation Hub",
-    description: "Watch innovative startups pitch their ideas to investors. Network with entrepreneurs and discover the next big thing.",
-    image: "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=400&h=250&fit=crop",
-    category: "Business"
-  },
-  {
-    id: 5,
-    title: "Yoga & Wellness Retreat",
-    date: "2024-12-10",
-    time: "8:00 AM - 6:00 PM",
-    location: "Mountain Resort",
-    description: "Rejuvenate your mind and body with expert-led yoga sessions, meditation, and healthy cuisine in a serene mountain setting.",
-    image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=250&fit=crop",
-    category: "Wellness"
-  },
-  {
-    id: 6,
-    title: "Food & Wine Festival",
-    date: "2024-11-30",
-    time: "11:00 AM - 9:00 PM",
-    location: "Riverside Park",
-    description: "Taste exquisite dishes and fine wines from local and international chefs. Cooking demonstrations and wine tastings included.",
-    image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&h=250&fit=crop",
-    category: "Food"
-  }
-];
+// Components
+import EventCard from '/imports/ui/components/EventCard';
+import EventModal from '/imports/ui/components/EventModal';
+import EventForm from '/imports/ui/components/EventForm';
+import DeleteConfirmation from '/imports/ui/components/DeleteConfirmation';
+import Loader from '/imports/ui/components/Loader';
 
-function Events() {
+// Styles
+import '/imports/ui/styles/pages/events.css';
+
+const EventsPage = () => {
+  // State management
   const [selectedEvent, setSelectedEvent] = useState(null);
+  const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
+  const [isFormModalOpen, setIsFormModalOpen] = useState(false);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [editingEvent, setEditingEvent] = useState(null);
+  const [deletingEvent, setDeletingEvent] = useState(null);
+  const [activeTab, setActiveTab] = useState('upcoming');
+  const [searchTerm, setSearchTerm] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [notification, setNotification] = useState(null);
 
-  const openModal = (event) => {
-    setSelectedEvent(event);
-  };
+  // Get current user and check admin status
+  const user = useTracker(() => Meteor.user());
+  const isAdmin = user?.profile?.role === 'admin';
 
-  const closeModal = () => {
-    setSelectedEvent(null);
-  };
+  // Fetch events using useTracker
+  const { 
+    upcomingEvents, 
+    pastEvents, 
+    loading, 
+    error 
+  } = useTracker(() => {
+    const subscription1 = Meteor.subscribe('events.upcoming');
+    const subscription2 = Meteor.subscribe('events.past');
+    
+    const upcoming = Events.find(
+      {
+        date: { $gte: new Date() },
+        status: { $in: ['upcoming', 'ongoing'] }
+      },
+      { sort: { date: 1 } }
+    ).fetch();
 
-  const shareEvent = async (event) => {
-    const shareData = {
-      title: event.title,
-      text: `Check out this event: ${event.title} on ${event.date}`,
-      url: window.location.href
+    const past = Events.find(
+      {
+        date: { $lt: new Date() },
+        status: { $in: ['completed', 'cancelled'] }
+      },
+      { sort: { date: -1 } }
+    ).fetch();
+
+    return {
+      upcomingEvents: upcoming,
+      pastEvents: past,
+      loading: !subscription1.ready() || !subscription2.ready(),
+      error: null
     };
+  }, []);
 
+  // Filter events based on search and category
+  const filterEvents = (events) => {
+    return events.filter(event => {
+      const matchesSearch = !searchTerm || 
+        event.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        event.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        event.location.toLowerCase().includes(searchTerm.toLowerCase());
+      
+      const matchesCategory = !categoryFilter || event.category === categoryFilter;
+      
+      return matchesSearch && matchesCategory;
+    });
+  };
+
+  const filteredUpcomingEvents = filterEvents(upcomingEvents);
+  const filteredPastEvents = filterEvents(pastEvents);
+
+  // Categories for filter dropdown
+  const categories = [
+    'Technology', 'Arts', 'Music', 'Business', 'Wellness', 
+    'Food', 'Education', 'Sports', 'Networking', 'Conference', 
+    'Workshop', 'Other'
+  ];
+
+  // Notification handler
+  const showNotification = (message, type = 'success') => {
+    setNotification({ message, type });
+    setTimeout(() => setNotification(null), 5000);
+  };
+
+  // Event handlers
+  const handleEventCardClick = (event) => {
+    setSelectedEvent(event);
+    setIsDetailModalOpen(true);
+  };
+
+  const handleShare = async (event) => {
+    const shareUrl = `${window.location.origin}/events#${event._id}`;
+    
     if (navigator.share) {
       try {
-        await navigator.share(shareData);
-      } catch (err) {
-        console.log('Error sharing:', err);
+        await navigator.share({
+          title: event.title,
+          text: event.description,
+          url: shareUrl,
+        });
+        showNotification('Event shared successfully!');
+      } catch (error) {
+        copyToClipboard(shareUrl);
       }
     } else {
-      // Fallback: copy to clipboard
-      navigator.clipboard.writeText(`${shareData.title}\n${shareData.text}\n${shareData.url}`);
-      alert('Event details copied to clipboard!');
+      copyToClipboard(shareUrl);
     }
   };
 
+  const copyToClipboard = (text) => {
+    navigator.clipboard.writeText(text).then(() => {
+      showNotification('Event link copied to clipboard!');
+    }).catch(() => {
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textArea);
+      showNotification('Event link copied to clipboard!');
+    });
+  };
+
+  const handleCreateEvent = () => {
+    if (!user) {
+      showNotification('You need to be logged in to create events.', 'error');
+      return;
+    }
+    setEditingEvent(null);
+    setIsFormModalOpen(true);
+  };
+
+  const handleEditEvent = (event) => {
+    if (!isAdmin) {
+      showNotification('You need admin privileges to edit events.', 'error');
+      return;
+    }
+    setEditingEvent(event);
+    setIsFormModalOpen(true);
+  };
+
+  const handleDeleteEvent = (event) => {
+    if (!user) {
+      showNotification('You need to be logged in to delete events.', 'error');
+      return;
+    }
+    setDeletingEvent(event);
+    setIsDeleteModalOpen(true);
+  };
+
+  const handleFormSubmit = async (formData) => {
+    if (!user) {
+      showNotification('You need to be logged in to create events.', 'error');
+      return;
+    }
+
+    setIsSubmitting(true);
+    
+    try {
+      if (editingEvent) {
+        // Only allow admins to edit events
+        if (!isAdmin) {
+          showNotification('You need admin privileges to edit events.', 'error');
+          return;
+        }
+        const result = await Meteor.callAsync('events.update', editingEvent._id, formData);
+        showNotification('Event updated successfully!');
+      } else {
+        const result = await Meteor.callAsync('events.create', formData);
+        showNotification('Event created successfully!');
+      }
+      
+      setIsFormModalOpen(false);
+      setEditingEvent(null);
+    } catch (error) {
+      showNotification(
+        error.error === 'not-authorized'
+          ? 'Permission denied. Please ensure you are logged in.'
+          : `Failed to ${editingEvent ? 'update' : 'create'} event: ${error.message}`,
+        'error'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleDeleteConfirm = async () => {
+    if (!user) {
+      showNotification('You need to be logged in to delete events.', 'error');
+      return;
+    }
+    
+    if (!deletingEvent) return;
+    
+    setIsDeleting(true);
+    
+    try {
+      await Meteor.callAsync('events.delete', deletingEvent._id);
+      showNotification('Event deleted successfully!');
+      setIsDeleteModalOpen(false);
+      setDeletingEvent(null);
+    } catch (error) {
+      showNotification(
+        error.error === 'not-authorized'
+          ? 'You do not have permission to delete events.'
+          : `Failed to delete event: ${error.message}`,
+        'error'
+      );
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
+  const closeModals = () => {
+    setIsDetailModalOpen(false);
+    setIsFormModalOpen(false);
+    setIsDeleteModalOpen(false);
+    setSelectedEvent(null);
+    setEditingEvent(null);
+    setDeletingEvent(null);
+  };
+
+  // Loading state
+  if (loading) {
+    return (
+      <div className="event-cont">
+        <Loader message="Loading events..." />
+      </div>
+    );
+  }
+
+  // Error state
+  if (error) {
+    return (
+      <div className="event-cont">
+        <div className="no-events">
+          <h2>Error Loading Events</h2>
+          <p>{error}</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div id='events' className='event-cont'>
+    <div className="event-cont">
+      {/* Notification */}
+      {notification && (
+        <div style={{
+          position: 'fixed',
+          top: '20px',
+          right: '20px',
+          padding: '15px 20px',
+          borderRadius: '5px',
+          color: 'white',
+          backgroundColor: notification.type === 'error' ? '#dc3545' : '#28a745',
+          zIndex: 10000,
+          boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+          maxWidth: '350px'
+        }}>
+          {notification.message}
+        </div>
+      )}
+
+      {/* Header */}
       <div className="events-header">
-        <h1>Upcoming Events</h1>
+        <h1>Events</h1>
         <p>Discover and join exciting events in your area</p>
       </div>
 
-      <div className="events-grid">
-        {sampleEvents.map(event => (
-          <div key={event.id} className="event-card" onClick={() => openModal(event)}>
-            <div className="event-image">
-              <img src={event.image} alt={event.title} />
-              <div className="event-category">{event.category}</div>
-            </div>
-            <div className="event-info">
-              <h3 className="event-title">{event.title}</h3>
-              <div className="event-meta">
-                <span className="event-date">{new Date(event.date).toLocaleDateString()}</span>
-                <span className="event-location">{event.location}</span>
-              </div>
-              <p className="event-description">{event.description.substring(0, 100)}...</p>
-            </div>
-          </div>
-        ))}
+      {/* Search and Filter */}
+      <div style={{ 
+        maxWidth: '800px', 
+        margin: '0 auto 40px auto',
+        display: 'flex',
+        gap: '10px',
+        flexWrap: 'wrap',
+        justifyContent: 'center'
+      }}>
+        <div style={{ flex: '1', minWidth: '250px' }}>
+          <input
+            type="text"
+            placeholder="Search events..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            style={{
+              width: '90%',
+              padding: '12px 15px',
+              border: '2px solid #e9ecef',
+              borderRadius: '25px',
+              fontSize: '1rem',
+              outline: 'none',
+              transition: 'border-color 0.3s ease'
+            }}
+            onFocus={(e) => e.target.style.borderColor = '#667eea'}
+            onBlur={(e) => e.target.style.borderColor = '#e9ecef'}
+          />
+        </div>
+
+        <div>
+          <select
+            value={categoryFilter}
+            onChange={(e) => setCategoryFilter(e.target.value)}
+            style={{
+              padding: '12px 15px',
+              border: '2px solid #e9ecef',
+              borderRadius: '25px',
+              fontSize: '1rem',
+              outline: 'none',
+              backgroundColor: 'white',
+              minWidth: '150px'
+            }}
+          >
+            <option value="">All Categories</option>
+            {categories.map(category => (
+              <option key={category} value={category}>{category}</option>
+            ))}
+          </select>
+        </div>
       </div>
 
-      {selectedEvent && (
-        <div className="event-modal-overlay" onClick={closeModal}>
-          <div className="event-modal" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={closeModal}>&times;</button>
-            <div className="modal-image">
-              <img src={selectedEvent.image} alt={selectedEvent.title} />
+      {/* Event Tabs */}
+      <div className="events-tabs">
+        <button 
+          className={`tab ${activeTab === 'upcoming' ? 'active' : ''}`}
+          onClick={() => setActiveTab('upcoming')}
+        >
+          Upcoming Events ({filteredUpcomingEvents.length})
+        </button>
+        <button 
+          className={`tab ${activeTab === 'past' ? 'active' : ''}`}
+          onClick={() => setActiveTab('past')}
+        >
+          Past Events ({filteredPastEvents.length})
+        </button>
+      </div>
+
+      {/* Upcoming Events */}
+      {activeTab === 'upcoming' && (
+        <div className="events-section">
+          {filteredUpcomingEvents.length > 0 ? (
+            <div className="events-grid">
+              {filteredUpcomingEvents.map(event => (
+                <EventCard
+                  key={event._id}
+                  event={event}
+                  onCardClick={handleEventCardClick}
+                  onEdit={isAdmin ? handleEditEvent : null}
+                  onDelete={user ? handleDeleteEvent : null}
+                  onShare={handleShare}
+                  isAdmin={isAdmin}
+                />
+              ))}
             </div>
-            <div className="modal-content">
-              <div className="modal-header">
-                <span className="modal-category">{selectedEvent.category}</span>
-                <h2 className="modal-title">{selectedEvent.title}</h2>
-              </div>
-              <div className="modal-details">
-                <div className="detail-item">
-                  <strong>Date:</strong> {new Date(selectedEvent.date).toLocaleDateString('en-US', { 
-                    weekday: 'long', 
-                    year: 'numeric', 
-                    month: 'long', 
-                    day: 'numeric' 
-                  })}
-                </div>
-                <div className="detail-item">
-                  <strong>Time:</strong> {selectedEvent.time}
-                </div>
-                <div className="detail-item">
-                  <strong>Location:</strong> {selectedEvent.location}
-                </div>
-              </div>
-              <div className="modal-description">
-                <p>{selectedEvent.description}</p>
-              </div>
-              <div className="modal-actions">
-                <button className="share-btn" onClick={() => shareEvent(selectedEvent)}>
-                  Share Event
-                </button>
-              </div>
+          ) : (
+            <div className="no-events">
+              <p>
+                {searchTerm || categoryFilter 
+                  ? 'No events match your search criteria.' 
+                  : 'No upcoming events found.'
+                }
+              </p>
             </div>
-          </div>
+          )}
         </div>
+      )}
+
+      {/* Past Events */}
+      {activeTab === 'past' && (
+        <div className="events-section">
+          {filteredPastEvents.length > 0 ? (
+            <div className="events-grid">
+              {filteredPastEvents.map(event => (
+                <EventCard
+                  key={event._id}
+                  event={event}
+                  onCardClick={handleEventCardClick}
+                  onEdit={isAdmin ? handleEditEvent : null}
+                  onDelete={user ? handleDeleteEvent : null}
+                  onShare={handleShare}
+                  isAdmin={isAdmin}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="no-events">
+              <p>
+                {searchTerm || categoryFilter 
+                  ? 'No events match your search criteria.' 
+                  : 'No past events found.'
+                }
+              </p>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Floating Action Button for Logged-in Users */}
+      {user && (
+        <button
+          className="btn-add-event"
+          onClick={handleCreateEvent}
+          style={{
+            position: 'fixed',
+            bottom: '30px',
+            right: '30px',
+            width: '60px',
+            height: '60px',
+            borderRadius: '50%',
+            fontSize: '24px',
+            zIndex: 1000,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            boxShadow: '0 4px 15px rgba(102, 126, 234, 0.4)'
+          }}
+          title="Create New Event"
+        >
+          +
+        </button>
+      )}
+
+      {/* Event Detail Modal */}
+      {isDetailModalOpen && selectedEvent && (
+        <EventModal
+          event={selectedEvent}
+          onClose={closeModals}
+          onEdit={isAdmin ? handleEditEvent : null}
+          onDelete={user ? handleDeleteEvent : null}
+          onShare={handleShare}
+          isAdmin={isAdmin}
+        />
+      )}
+
+      {/* Event Form Modal */}
+      {isFormModalOpen && (
+        <EventForm
+          event={editingEvent}
+          onClose={closeModals}
+          onSubmit={handleFormSubmit}
+          isEditing={!!editingEvent}
+        />
+      )}
+
+      {/* Delete Confirmation Modal */}
+      {isDeleteModalOpen && deletingEvent && (
+        <DeleteConfirmation
+          event={deletingEvent}
+          onClose={closeModals}
+          onConfirm={handleDeleteConfirm}
+          isDeleting={isDeleting}
+        />
       )}
     </div>
   );
-}
+};
 
-export default Events;
+export default EventsPage;

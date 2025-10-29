@@ -1,10 +1,16 @@
 import React, { useState, useEffect } from "react";
+import { Meteor } from 'meteor/meteor';
+import { useTracker } from 'meteor/react-meteor-data';
+import { useTheme } from '../App.jsx';
 import "../styles/navbar.css";
 
-const Navbar = ({ openRegistration, openLogin }) => {
+const Navbar = ({ openRegistration, openLogin, openDashboard, openNotes, currentPage }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
+
+  const user = useTracker(() => Meteor.user());
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -20,16 +26,28 @@ const Navbar = ({ openRegistration, openLogin }) => {
   ];
 
   const resourcesLinks = [
-    { name: "Python", href: "#python" },
-    { name: "HTML", href: "#html" },
-    { name: "Engineering", href: "#engineering" },
-    { name: "PYQ", href: "#pyq" },
+    { name: "Blogs", href: "#blogs" },
+    { name: "Enhanced Resources", href: "#resources" },
+    { name: "Programming Notes", href: "#notes" },
+    { name: "Python Notes", href: "#notes?tech=python" },
+    { name: "HTML Notes", href: "#notes?tech=html" },
+    { name: "CSS Notes", href: "#notes?tech=css" },
+    { name: "JavaScript Notes", href: "#notes?tech=javascript" },
+    { name: "React Notes", href: "#notes?tech=react" },
   ];
+
+  const handleNotesClick = (href) => {
+    if (href.includes('#notes')) {
+      window.location.hash = href.substring(1);
+      openNotes();
+      setIsMobileMenuOpen(false);
+      setIsDropdownOpen(false);
+    }
+  };
 
   return (
     <nav className={`navbar ${isScrolled ? "scrolled" : ""}`}>
       <div className="navbar-container">
-
         <button
           className="menu-toggle"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -40,7 +58,11 @@ const Navbar = ({ openRegistration, openLogin }) => {
         <div className={`menu-desktop ${isMobileMenuOpen ? "active" : ""}`}>
           <div className="text-sec">
             {navLinks.map((link) => (
-              <a key={link.name} href={link.href} className="nav-link">
+              <a 
+                key={link.name} 
+                href={link.href} 
+                className={`nav-link ${currentPage === link.href.substring(1) ? 'active' : ''}`}
+              >
                 {link.name}
               </a>
             ))}
@@ -55,7 +77,14 @@ const Navbar = ({ openRegistration, openLogin }) => {
               </button>
               <div className={`dropdown-content ${isDropdownOpen ? "show" : ""}`}>
                 {resourcesLinks.map((link) => (
-                  <a key={link.name} href={link.href}>
+                  <a 
+                    key={link.name} 
+                    href={link.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNotesClick(link.href);
+                    }}
+                  >
                     {link.name}
                   </a>
                 ))}
@@ -64,8 +93,31 @@ const Navbar = ({ openRegistration, openLogin }) => {
           </div>
 
           <div className="btn-sec">
-            <button className="join-btn" onClick={openRegistration}>Join Club</button>
-            <button className="join-btn" onClick={openLogin}>Member Login</button>
+            <button 
+              className="theme-toggle-btn"
+              onClick={toggleTheme}
+              title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+            >
+              {theme === 'light' ? '🌙' : '☀️'}
+            </button>
+            
+            {user ? (
+              <button
+                className="join-btn"
+                onClick={openDashboard}
+              >
+                Dashboard
+              </button>
+            ) : (
+              <>
+                <button className="join-btn" onClick={openRegistration}>
+                  Join Club
+                </button>
+                <button className="join-btn" onClick={openLogin}>
+                  Member Login
+                </button>
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -76,7 +128,7 @@ const Navbar = ({ openRegistration, openLogin }) => {
             <a
               key={link.name}
               href={link.href}
-              className="nav-link"
+              className={`nav-link ${currentPage === link.href.substring(1) ? 'active' : ''}`}
               onClick={() => setIsMobileMenuOpen(false)}
             >
               {link.name}
@@ -90,31 +142,57 @@ const Navbar = ({ openRegistration, openLogin }) => {
                 key={link.name}
                 href={link.href}
                 className="resource-link"
-                onClick={() => setIsMobileMenuOpen(false)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNotesClick(link.href);
+                }}
               >
                 {link.name}
               </a>
             ))}
           </div>
 
-          <button
-            className="join-btn full"
-            onClick={() => {
-              setIsMobileMenuOpen(false);
-              openRegistration();
-            }}
-          >
-            Join Club
-          </button>
-          <button
-            className="join-btn full"
-            onClick={() => {
-              setIsMobileMenuOpen(false);
-              openLogin();
-            }}
-          >
-            Member Login
-          </button>
+          <div className="mobile-theme-toggle">
+            <button 
+              className="theme-toggle-btn-mobile"
+              onClick={toggleTheme}
+            >
+              {theme === 'light' ? '🌙 Switch to Dark Theme' : '☀️ Switch to Light Theme'}
+            </button>
+          </div>
+
+          {user ? (
+            <button
+              className="join-btn full"
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                openDashboard();
+              }}
+            >
+              Dashboard
+            </button>
+          ) : (
+            <>
+              <button
+                className="join-btn full"
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  openRegistration();
+                }}
+              >
+                Join Club
+              </button>
+              <button
+                className="join-btn full"
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  openLogin();
+                }}
+              >
+                Member Login
+              </button>
+            </>
+          )}
         </div>
       )}
     </nav>

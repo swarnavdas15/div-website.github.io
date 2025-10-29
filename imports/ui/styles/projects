@@ -1,0 +1,755 @@
+/* ==========================================
+   PROJECTS MODAL - UNIQUE CSS FILE
+   Modern UI with unique class names to prevent conflicts
+   ========================================== */
+
+/* Modal Overlay - Unique naming */
+.proj-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0.9) 0%, rgba(30,30,30,0.95) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    backdrop-filter: blur(15px);
+    animation: projModalFadeIn 0.4s ease-out;
+}
+
+@keyframes projModalFadeIn {
+    0% {
+        opacity: 0;
+        backdrop-filter: blur(0px);
+    }
+    100% {
+        opacity: 1;
+        backdrop-filter: blur(15px);
+    }
+}
+
+/* Modal Content Container */
+.proj-modal-content {
+    background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+    border-radius: 25px;
+    max-width: 650px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 
+        0 30px 60px rgba(0,0,0,0.4),
+        0 0 0 1px rgba(255,255,255,0.1),
+        inset 0 1px 0 rgba(255,255,255,0.6);
+    position: relative;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    animation: projModalSlideUp 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.proj-modal-content::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c);
+    border-radius: 25px;
+    z-index: -1;
+    opacity: 0.8;
+    animation: projModalBorderGlow 3s ease-in-out infinite;
+}
+
+@keyframes projModalBorderGlow {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+@keyframes projModalSlideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Modal Header - Unique Styling */
+.proj-modal-header {
+    display: flex;
+    align-items: center;
+    padding: 30px 35px 25px 35px;
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    border-radius: 23px 23px 0 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.proj-modal-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    backdrop-filter: blur(20px);
+}
+
+.proj-header-content {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    position: relative;
+    z-index: 1;
+}
+
+.proj-icon-wrapper {
+    position: relative;
+    margin-right: 20px;
+}
+
+.proj-header-icon {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    z-index: 2;
+    animation: projIconFloat 3s ease-in-out infinite;
+}
+
+@keyframes projIconFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+}
+
+.proj-icon-ring {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border: 3px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    animation: projIconRingPulse 2s ease-in-out infinite;
+}
+
+@keyframes projIconRingPulse {
+    0%, 100% { 
+        transform: scale(1);
+        opacity: 0.6;
+    }
+    50% { 
+        transform: scale(1.1);
+        opacity: 0.3;
+    }
+}
+
+.proj-title-section {
+    flex: 1;
+}
+
+.proj-modal-title {
+    flex: 1;
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #ffffff 0%, #ecf0f1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.proj-modal-subtitle {
+    margin: 5px 0 0 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+    font-weight: 400;
+    color: rgba(255,255,255,0.9);
+}
+
+.proj-close-btn {
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.3);
+    color: white;
+    font-size: 1.4rem;
+    cursor: pointer;
+    padding: 8px 12px;
+    margin: 0;
+    line-height: 1;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+    backdrop-filter: blur(10px);
+}
+
+.proj-close-btn:hover {
+    background: rgba(255,255,255,0.25);
+    border-color: rgba(255,255,255,0.5);
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Form Container */
+.proj-form {
+    background: linear-gradient(145deg, #f8f9fa 0%, #ffffff 100%);
+    border-radius: 0 0 23px 23px;
+    position: relative;
+}
+
+.proj-form::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 35px;
+    right: 35px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, #e9ecef 50%, transparent 100%);
+}
+
+.proj-form-content {
+    padding: 35px;
+}
+
+/* Form Layout Structure */
+.proj-form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.proj-form-section {
+    flex: 1;
+}
+
+.proj-section-main {
+    flex: 2;
+}
+
+.proj-section-side {
+    flex: 1;
+}
+
+.proj-section-full {
+    width: 100%;
+}
+
+/* Section Headers */
+.proj-section-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    position: relative;
+}
+
+.proj-section-icon {
+    font-size: 1.1rem;
+    margin-right: 10px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+}
+
+.proj-section-header::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 2px;
+}
+
+.proj-form-label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 700;
+    color: #2c3e50;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    position: relative;
+}
+
+/* Enhanced Input Wrappers */
+.proj-input-wrapper {
+    position: relative;
+    background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+    border-radius: 15px;
+    box-shadow: 
+        0 8px 25px rgba(0,0,0,0.1),
+        inset 0 2px 4px rgba(255,255,255,0.8),
+        inset 0 -2px 4px rgba(0,0,0,0.05);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+.proj-input-wrapper:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 12px 35px rgba(0,0,0,0.15),
+        inset 0 2px 4px rgba(255,255,255,0.8),
+        inset 0 -2px 4px rgba(0,0,0,0.05);
+}
+
+.proj-input-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+    transition: left 0.6s ease;
+    z-index: 0;
+}
+
+.proj-input-wrapper:hover::before {
+    left: 100%;
+}
+
+/* Modern Input Fields */
+.proj-input {
+    width: 100%;
+    padding: 16px 50px 16px 20px;
+    border: none;
+    border-radius: 15px;
+    font-size: 1rem;
+    background: transparent;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #2c3e50;
+    position: relative;
+    z-index: 1;
+}
+
+.proj-input::placeholder {
+    color: #95a5a6;
+    font-style: italic;
+}
+
+.proj-input:focus {
+    outline: none;
+}
+
+.proj-input-wrapper:focus-within {
+    box-shadow: 
+        0 0 0 3px rgba(102, 126, 234, 0.2),
+        0 12px 35px rgba(0,0,0,0.15),
+        inset 0 2px 4px rgba(255,255,255,0.8);
+}
+
+/* Input Focus Ring Animation */
+.proj-input-ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 15px;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+    opacity: 0;
+    transition: all 0.4s ease;
+    z-index: 0;
+    animation: projInputGlow 0.8s ease-out;
+}
+
+@keyframes projInputGlow {
+    0% {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.02);
+    }
+    100% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+}
+
+/* Textarea Styling */
+.proj-textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.6;
+}
+
+/* Input Icons */
+.proj-input-icon {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.3rem;
+    color: #95a5a6;
+    transition: all 0.3s ease;
+    z-index: 2;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.proj-input-wrapper:focus-within .proj-input-icon {
+    color: #667eea;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.proj-textarea-icon {
+    top: 25px;
+    transform: none;
+}
+
+/* Help Text */
+.proj-input-help {
+    font-size: 0.85rem;
+    color: #7f8c8d;
+    margin-top: 8px;
+    font-style: italic;
+    padding-left: 5px;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.proj-help-icon {
+    margin-right: 6px;
+    font-size: 0.9rem;
+}
+
+/* Featured Section */
+.proj-featured-section {
+    background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 
+        0 6px 20px rgba(0,0,0,0.06),
+        inset 0 2px 4px rgba(255,255,255,0.8);
+}
+
+/* Enhanced Checkbox */
+.proj-checkbox-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    transition: none;
+}
+
+.proj-checkbox-wrapper {
+    position: relative;
+    margin-right: 15px;
+}
+
+.proj-checkbox-label input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    cursor: pointer;
+}
+
+.proj-checkbox-custom {
+    width: 24px;
+    height: 24px;
+    background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+    border: 2px solid #e9ecef;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.proj-checkbox-custom::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+    transition: left 0.3s ease;
+}
+
+.proj-checkbox-label:hover .proj-checkbox-custom::before {
+    left: 0;
+}
+
+.proj-checkbox-checkmark {
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 1;
+}
+
+.proj-checkbox-label input[type="checkbox"]:checked + .proj-checkbox-custom {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: #667eea;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.proj-checkbox-label input[type="checkbox"]:checked + .proj-checkbox-custom .proj-checkbox-checkmark {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.proj-checkbox-content {
+    flex: 1;
+}
+
+.proj-checkbox-title {
+    font-weight: 600;
+    color: #2c3e50;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.proj-checkbox-description {
+    font-size: 0.85rem;
+    color: #7f8c8d;
+    display: block;
+}
+
+/* Enhanced Action Buttons */
+.proj-form-actions {
+    display: flex;
+    gap: 18px;
+    padding: 35px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border-top: 1px solid #e9ecef;
+    position: relative;
+}
+
+.proj-form-actions::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 35px;
+    right: 35px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, #dee2e6 50%, transparent 100%);
+}
+
+.proj-btn {
+    flex: 1;
+    padding: 16px 32px;
+    border: none;
+    border-radius: 15px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+.proj-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.6s ease;
+    z-index: 1;
+}
+
+.proj-btn:hover::before {
+    left: 100%;
+}
+
+.proj-btn span {
+    position: relative;
+    z-index: 2;
+}
+
+.proj-btn.secondary {
+    background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+    color: #6c757d;
+    border: 2px solid #e9ecef;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.proj-btn.secondary:hover {
+    background: linear-gradient(145deg, #f8f9fa 0%, #ffffff 100%);
+    color: #495057;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+    border-color: #ced4da;
+}
+
+.proj-btn.primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    border: 2px solid transparent;
+    position: relative;
+}
+
+.proj-btn.primary::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c);
+    border-radius: 15px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.proj-btn.primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+}
+
+.proj-btn.primary:hover:not(:disabled)::after {
+    opacity: 1;
+}
+
+.proj-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.proj-btn-icon {
+    font-size: 1.1rem;
+    margin-right: 2px;
+}
+
+.proj-btn-text {
+    font-weight: 600;
+}
+
+/* Loading Spinner */
+.proj-spinner {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 3px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: projSpin 1s ease-in-out infinite;
+    margin-right: 8px;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.3);
+}
+
+@keyframes projSpin {
+    to { transform: rotate(360deg); }
+}
+
+/* Custom Scrollbar */
+.proj-modal-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.proj-modal-content::-webkit-scrollbar-track {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border-radius: 10px;
+}
+
+.proj-modal-content::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.proj-modal-content::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .proj-modal-overlay {
+        padding: 15px;
+        backdrop-filter: blur(8px);
+    }
+    
+    .proj-modal-content {
+        margin: 5px;
+        max-height: 95vh;
+        border-radius: 20px;
+    }
+    
+    .proj-modal-header {
+        padding: 25px 25px 20px 25px;
+        border-radius: 18px 18px 0 0;
+    }
+    
+    .proj-form-content {
+        padding: 25px 20px;
+    }
+    
+    .proj-form-row {
+        flex-direction: column;
+        gap: 20px;
+        margin-bottom: 25px;
+    }
+    
+    .proj-section-main,
+    .proj-section-side {
+        flex: 1;
+    }
+    
+    .proj-form-actions {
+        padding: 20px;
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .proj-header-content {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+    }
+    
+    .proj-icon-wrapper {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+    
+    .proj-modal-title {
+        font-size: 1.4rem;
+    }
+}

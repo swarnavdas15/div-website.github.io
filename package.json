@@ -10,13 +10,19 @@
   "dependencies": {
     "@babel/runtime": "^7.23.5",
     "@swc/helpers": "^0.5.17",
+    "@types/react-syntax-highlighter": "^15.5.13",
+    "argon2": "^0.44.0",
     "bcryptjs": "^3.0.2",
+    "cloudinary": "^1.41.3",
+    "jsonwebtoken": "^9.0.2",
     "meteor-node-stubs": "^1.2.12",
     "node-gyp-build": "^4.8.4",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-router": "^7.9.4",
-    "react-router-dom": "^7.9.4"
+    "react-meteor-data": "^0.2.11",
+    "react-syntax-highlighter": "^16.1.0",
+    "refractor": "^4.0.0",
+    "simpl-schema": "^1.12.3"
   },
   "meteor": {
     "mainModule": {
@@ -25,5 +31,12 @@
     },
     "testModule": "tests/main.js",
     "modern": true
+  },
+  "devDependencies": {
+    "@babel/core": "^7.28.5",
+    "@babel/eslint-parser": "^7.28.5",
+    "eslint": "^9.38.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.0.1"
   }
 }

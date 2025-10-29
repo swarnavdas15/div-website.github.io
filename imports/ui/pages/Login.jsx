@@ -7,17 +7,42 @@ export default function Login({ closeModal, openRegistration }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+
   const handleSubmit = (e) => {
     e.preventDefault();
     setError('');
 
+    console.log('Login attempt with email:', email);
+    
     Meteor.loginWithPassword(email, password, (err) => {
       if (err) {
-        setError(err.reason || 'Login failed');
+        console.error('Login error:', err);
+        setError(err.reason || 'Login failed. Please check your credentials.');
       } else {
-        closeModal();
-        // Navigate to member dashboard - you can implement this as needed
-        window.location.href = '/member';
+        console.log('Login successful!');
+        
+        // Wait a moment for user profile to be fully loaded
+        setTimeout(() => {
+          const user = Meteor.user();
+          console.log('User after login:', user);
+          console.log('User profile:', user?.profile);
+          console.log('User role:', user?.profile?.role);
+          
+          // Navbar update
+          localStorage.setItem('authToken', 'userLoggedIn');
+          window.dispatchEvent(new Event('storage'));
+
+          // Close modal and redirect based on role
+          closeModal();
+          
+          if (user && user.profile && user.profile.role === 'admin') {
+            console.log('Admin login detected - redirecting to admin');
+            window.location.href = '#admin';
+          } else {
+            console.log('Regular user login - redirecting to member');
+            window.location.href = '#member';
+          }
+        }, 100);
       }
     });
   };
@@ -25,8 +50,12 @@ export default function Login({ closeModal, openRegistration }) {
   return (
     <div id="login" className="registration-container">
       <div className="registration-image">
-        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80" alt="Login" />
+        <img
+          src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80"
+          alt="Login"
+        />
       </div>
+
       <div className="registration-box">
         <div className="registration-header">
           <button className="close-modal" onClick={closeModal}>×</button>
@@ -79,13 +108,22 @@ export default function Login({ closeModal, openRegistration }) {
 
         <div className="social-buttons">
           <button className="social-btn google">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google" />
+            <img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg"
+              alt="Google"
+            />
           </button>
           <button className="social-btn github">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" />
+            <img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
+              alt="GitHub"
+            />
           </button>
           <button className="social-btn linkedin">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn" />
+            <img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg"
+              alt="LinkedIn"
+            />
           </button>
         </div>
 
@@ -94,7 +132,17 @@ export default function Login({ closeModal, openRegistration }) {
         </p>
 
         <p className="login-link">
-          Don't have an account? <a href="#login" onClick={(e) => { e.preventDefault(); closeModal(); openRegistration(); }}>Sign up</a>
+          Don't have an account?{" "}
+          <a
+            href="#login"
+            onClick={(e) => {
+              e.preventDefault();
+              closeModal();
+              openRegistration();
+            }}
+          >
+            Sign up
+          </a>
         </p>
       </div>
     </div>

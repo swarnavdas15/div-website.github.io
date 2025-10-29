@@ -1,0 +1,195 @@
+(node:14368) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///c:/Users/hp/Downloads/div-web/website/eslint.config.js?mtime=1761756685052 is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to c:\Users\hp\Downloads\div-web\website\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+c:\Users\hp\Downloads\div-web\website\imports\api\resources\methods.js
+  99:5  error  Unnecessary try/catch wrapper  no-useless-catch
+
+c:\Users\hp\Downloads\div-web\website\imports\startup\server\create-default-admin.js
+   6:3  error  Unnecessary try/catch wrapper  no-useless-catch
+  43:3  error  Unnecessary try/catch wrapper  no-useless-catch
+  53:5  error  Unnecessary try/catch wrapper  no-useless-catch
+  62:5  error  Unnecessary try/catch wrapper  no-useless-catch
+
+c:\Users\hp\Downloads\div-web\website\imports\startup\server\index.js
+  43:3  error  Unnecessary try/catch wrapper  no-useless-catch
+
+c:\Users\hp\Downloads\div-web\website\imports\ui\components\BlogCard.jsx
+   5:21  error  'blog' is missing in props validation                   react/prop-types
+   5:27  error  'onLike' is missing in props validation                 react/prop-types
+   5:35  error  'onShare' is missing in props validation                react/prop-types
+   5:44  error  'onView' is missing in props validation                 react/prop-types
+   7:32  error  'blog.likedBy' is missing in props validation           react/prop-types
+   7:48  error  'blog.likedBy' is missing in props validation           react/prop-types
+   7:56  error  'blog.likedBy.includes' is missing in props validation  react/prop-types
+  18:17  error  'blog._id' is missing in props validation               react/prop-types
+  22:18  error  'blog._id' is missing in props validation               react/prop-types
+  25:21  error  'blog.title' is missing in props validation             react/prop-types
+  26:20  error  'blog.excerpt' is missing in props validation           react/prop-types
+  27:56  error  'blog._id' is missing in props validation               react/prop-types
+  31:79  error  'blog._id' is missing in props validation               react/prop-types
+  37:17  error  'blog._id' is missing in props validation               react/prop-types
+  38:43  error  'blog._id' is missing in props validation               react/prop-types
+  43:13  error  'blog.featuredImage' is missing in props validation     react/prop-types
+  45:26  error  'blog.featuredImage' is missing in props validation     react/prop-types
+  45:51  error  'blog.title' is missing in props validation             react/prop-types
+  51:50  error  'blog.authorName' is missing in props validation        react/prop-types
+  52:56  error  'blog.createdAt' is missing in props validation         react/prop-types
+  56:17  error  'blog.title' is missing in props validation             react/prop-types
+  60:17  error  'blog.excerpt' is missing in props validation           react/prop-types
+  63:15  error  'blog.tags' is missing in props validation              react/prop-types
+  63:28  error  'blog.tags' is missing in props validation              react/prop-types
+  63:33  error  'blog.tags.length' is missing in props validation       react/prop-types
+  65:19  error  'blog.tags' is missing in props validation              react/prop-types
+  65:24  error  'blog.tags.map' is missing in props validation          react/prop-types
+  74:25  error  'blog.likes' is missing in props validation             react/prop-types
+  79:25  error  'blog.shares' is missing in props validation            react/prop-types
+  84:25  error  'blog.views' is missing in props validation             react/prop-types
+
+c:\Users\hp\Downloads\div-web\website\imports\ui\components\DeleteConfirmation.jsx
+   5:3   error  'event' is missing in props validation                           react/prop-types
+   6:3   error  'onClose' is missing in props validation                         react/prop-types
+   7:3   error  'onConfirm' is missing in props validation                       react/prop-types
+   8:3   error  'isDeleting' is missing in props validation                      react/prop-types
+  61:21  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  61:29  error  'event.title' is missing in props validation                     react/prop-types
+  61:35  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  68:18  error  'event.currentAttendees' is missing in props validation          react/prop-types
+  77:40  error  'event.currentAttendees' is missing in props validation          react/prop-types
+
+c:\Users\hp\Downloads\div-web\website\imports\ui\components\EventCard.jsx
+    5:3   error  'event' is missing in props validation                        react/prop-types
+    6:3   error  'onCardClick' is missing in props validation                  react/prop-types
+    7:3   error  'onEdit' is missing in props validation                       react/prop-types
+    8:3   error  'onDelete' is missing in props validation                     react/prop-types
+    9:3   error  'onShare' is missing in props validation                      react/prop-types
+   10:3   error  'isAdmin' is missing in props validation                      react/prop-types
+   35:15  error  'event.registrationLink' is missing in props validation       react/prop-types
+   36:25  error  'event.registrationLink' is missing in props validation       react/prop-types
+   71:38  error  'event.date' is missing in props validation                   react/prop-types
+   80:22  error  'event.imageUrl' is missing in props validation               react/prop-types
+   81:22  error  'event.title' is missing in props validation                  react/prop-types
+   88:86  error  'event.status' is missing in props validation                 react/prop-types
+   89:18  error  'event.category' is missing in props validation               react/prop-types
+  114:44  error  'event.title' is missing in props validation                  react/prop-types
+  118:34  error  'event.date' is missing in props validation                   react/prop-types
+  121:34  error  'event.time' is missing in props validation                   react/prop-types
+  126:21  error  'event.location' is missing in props validation               react/prop-types
+  130:18  error  'event.description' is missing in props validation            react/prop-types
+  130:30  error  'event.description.length' is missing in props validation     react/prop-types
+  131:24  error  'event.description' is missing in props validation            react/prop-types
+  131:36  error  'event.description.substring' is missing in props validation  react/prop-types
+  132:21  error  'event.description' is missing in props validation            react/prop-types
+  137:16  error  'event.registrationRequired' is missing in props validation   react/prop-types
+  146:16  error  'event.maxAttendees' is missing in props validation           react/prop-types
+  148:29  error  'event.currentAttendees' is missing in props validation       react/prop-types
+  148:56  error  'event.maxAttendees' is missing in props validation           react/prop-types
+  156:43  error  'event.status' is missing in props validation                 react/prop-types
+  161:20  error  'event.status' is missing in props validation                 react/prop-types
+  178:16  error  'event.registrationRequired' is missing in props validation   react/prop-types
+  178:46  error  'event.registrationLink' is missing in props validation       react/prop-types
+  182:46  error  'event.status' is missing in props validation                 react/prop-types
+
+c:\Users\hp\Downloads\div-web\website\imports\ui\components\EventModal.jsx
+    5:3   error  'event' is missing in props validation                       react/prop-types
+    6:3   error  'onClose' is missing in props validation                     react/prop-types
+    7:3   error  'onEdit' is missing in props validation                      react/prop-types
+    8:3   error  'onDelete' is missing in props validation                    react/prop-types
+    9:3   error  'onShare' is missing in props validation                     react/prop-types
+   10:3   error  'isAdmin' is missing in props validation                     react/prop-types
+   33:15  error  'event.registrationLink' is missing in props validation      react/prop-types
+   34:25  error  'event.registrationLink' is missing in props validation      react/prop-types
+   86:38  error  'event.date' is missing in props validation                  react/prop-types
+  106:24  error  'event.imageUrl' is missing in props validation              react/prop-types
+  107:24  error  'event.title' is missing in props validation                 react/prop-types
+  117:20  error  'event.category' is missing in props validation              react/prop-types
+  122:54  error  'event.title' is missing in props validation                 react/prop-types
+  129:39  error  'event.date' is missing in props validation                  react/prop-types
+  133:39  error  'event.time' is missing in props validation                  react/prop-types
+  137:28  error  'event.location' is missing in props validation              react/prop-types
+  142:24  error  'event.maxAttendees' is missing in props validation          react/prop-types
+  143:30  error  'event.currentAttendees' is missing in props validation      react/prop-types
+  143:63  error  'event.maxAttendees' is missing in props validation          react/prop-types
+  152:47  error  'event.status' is missing in props validation                react/prop-types
+  157:24  error  'event.status' is missing in props validation                react/prop-types
+  160:20  error  'event.createdByName' is missing in props validation         react/prop-types
+  163:30  error  'event.createdByName' is missing in props validation         react/prop-types
+  166:20  error  'event.registrationRequired' is missing in props validation  react/prop-types
+  166:50  error  'event.registrationLink' is missing in props validation      react/prop-types
+  172:20  error  'event.registrationLink' is missing in props validation      react/prop-types
+  172:47  error  'event.registrationRequired' is missing in props validation  react/prop-types
+  185:23  error  'event.description' is missing in props validation           react/prop-types
+  200:20  error  'event.registrationRequired' is missing in props validation  react/prop-types
+  200:50  error  'event.registrationLink' is missing in props validation      react/prop-types
+  204:50  error  'event.status' is missing in props validation                react/prop-types
+
+c:\Users\hp\Downloads\div-web\website\imports\ui\components\Loader.jsx
+    3:19  error  'message' is missing in props validation  react/prop-types
+    3:43  error  'size' is missing in props validation     react/prop-types
+  127:14  error  Unknown property 'jsx' found              react/no-unknown-property
+
+c:\Users\hp\Downloads\div-web\website\imports\ui\components\ProtectedRoute.jsx
+  5:27  error  'children' is missing in props validation  react/prop-types
+  5:37  error  'role' is missing in props validation      react/prop-types
+
+c:\Users\hp\Downloads\div-web\website\imports\ui\pages\AdminPanel.jsx
+  9:38  error  'closeModal' is missing in props validation  react/prop-types
+
+c:\Users\hp\Downloads\div-web\website\imports\ui\pages\EditProfile.jsx
+   7:39  error  'closeModal' is missing in props validation                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 react/prop-types
+  31:7   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  29 |   useEffect(() => {
+  30 |     if (user && !isLoaded) {
+> 31 |       setProfile({
+     |       ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  32 |         name: member?.name || user.profile?.name || '',
+  33 |         contact: member?.contact || '',
+  34 |         collegeName: member?.collegeName || ''  react-hooks/set-state-in-effect
+
+c:\Users\hp\Downloads\div-web\website\imports\ui\pages\Login.jsx
+    5:33  error  'closeModal' is missing in props validation                      react/prop-types
+    5:45  error  'openRegistration' is missing in props validation                react/prop-types
+  135:14  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+c:\Users\hp\Downloads\div-web\website\imports\ui\pages\Member.jsx
+    8:34  error  'closeModal' is missing in props validation                      react/prop-types
+  135:48  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+c:\Users\hp\Downloads\div-web\website\imports\ui\pages\Navbar.jsx
+  6:19  error  'openRegistration' is missing in props validation  react/prop-types
+  6:37  error  'openLogin' is missing in props validation         react/prop-types
+  6:48  error  'openDashboard' is missing in props validation     react/prop-types
+
+c:\Users\hp\Downloads\div-web\website\imports\ui\pages\Privacy.jsx
+  30:90  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+c:\Users\hp\Downloads\div-web\website\imports\ui\pages\Projects-final.jsx
+  212:34  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  212:46  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+
+c:\Users\hp\Downloads\div-web\website\imports\ui\pages\Projects-fixed.jsx
+  187:34  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  187:46  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+
+c:\Users\hp\Downloads\div-web\website\imports\ui\pages\Projects.jsx
+  212:34  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  212:46  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+
+c:\Users\hp\Downloads\div-web\website\imports\ui\pages\Registration.jsx
+  5:40  error  'closeModal' is missing in props validation  react/prop-types
+  5:52  error  'openLogin' is missing in props validation   react/prop-types
+
+c:\Users\hp\Downloads\div-web\website\imports\ui\pages\Terms.jsx
+  20:62  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  20:68  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+✖ 134 problems (134 errors, 0 warnings)
+

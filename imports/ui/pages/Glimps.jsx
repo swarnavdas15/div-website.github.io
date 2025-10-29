@@ -1,5 +1,5 @@
-import React from 'react'
-import '../styles/pages/glimps.css'
+import React, { useState } from 'react';
+import '../styles/pages/glimps.css';
 
 export default function Glimps() {
 

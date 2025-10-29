@@ -40,9 +40,9 @@ export default function About() {
         </div>
         <div className="content">
           <h2>
-            Ronit Das <br />
+            Md. Uvaish <br />
             
-            <span>President</span>
+            <span>Student Cordinator</span>
           </h2>
           <span className='icons'> 
               <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="100" height="100" viewBox="0 0 30 30">
@@ -67,7 +67,7 @@ export default function About() {
         </div>
         <div className="content">
           <h2>
-            Ronit Das <br />
+            B.Jyotsana <br />
             <span>Vice President</span>
           </h2>
           <span className='icons'> 
@@ -119,7 +119,7 @@ export default function About() {
         </div>
         <div className="content">
           <h2>
-            Swarnav Das <br />
+            Deepak Kumar <br />
             <span>Admin Head</span>
           </h2>
           <span className='icons'> 
@@ -145,8 +145,8 @@ export default function About() {
         </div>
         <div className="content">
           <h2>
-            Swarnav Das <br />
-            <span>Coordinator</span>
+            Nilesh Gupta <br />
+            <span>Faculty Coordinator</span>
           </h2>
           <span className='icons'> 
               <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="100" height="100" viewBox="0 0 30 30">
@@ -171,8 +171,8 @@ export default function About() {
         </div>
         <div className="content">
           <h2>
-            Swarnav Das <br />
-            <span>Faculty Cordinator</span>
+            Chandrabhan Mahato <br />
+            <span>President</span>
           </h2>
           <span className='icons'> 
               <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="100" height="100" viewBox="0 0 30 30">
@@ -197,8 +197,8 @@ export default function About() {
         </div>
         <div className="content">
           <h2>
-            Swarnav Das <br />
-            <span>Tech Head</span>
+            Dr. Shanu Kuttan <br />
+            <span>HOD-CSE</span>
           </h2>
           <span className='icons'> 
               <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="100" height="100" viewBox="0 0 30 30">
